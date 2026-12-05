@@ -1,11 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Register & Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+
+    <div class="container">
+
+        <!-- HALAMAN LOGIN -->
+        <section id="loginPage">
+            <h1>Login</h1>
+
+            <form id="loginForm">
+                <label>Nama</label>
+                <input type="text" id="loginName" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="loginMessage"></p>
+
+            <button type="button" id="goRegister">
+                Belum punya akun? Register
+            </button>
+
+            <button type="button" id="goUsers">
+                Get Users
+            </button>
+        </section>
+
+
+        <!-- HALAMAN REGISTER -->
+        <section id="registerPage" hidden>
+            <h1>Register</h1>
+
+            <form id="registerForm">
+                <label>Nama</label>
+                <input type="text" id="name" required>
+
+                <label>Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Daftar</button>
+            </form>
+
+            <p id="registerMessage"></p>
+
+            <button type="button" id="backToLogin">
+                Back to Login
+            </button>
+        </section>
+
+
+        <!-- HALAMAN DISPLAY USERS -->
+        <section id="usersPage" hidden>
+            <h1>Daftar Users</h1>
+
+            <ul id="userList"></ul>
+
+            <button type="button" id="backFromUsers">
+                Back to Login
+            </button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
