@@ -56,18 +56,24 @@
             color: white;
             border-radius: 20px;
         }
+        .ticket-title{
+            margin-top: 120px;
+            text-align: center;
+        }
         .ticket-main-container{
-            margin-top: 100px;
+            margin-top: 20px;
         }
         .ticket-container{
             max-width: 500px;
             margin: auto;
             padding: 10px;
+            border: 2px solid black;
+            border-radius: 10px;
         }
         .ticket-top,
         .ticket-mid{
             display: flex;
-            /* justify-content: space-between; */
+            padding: 10px;
         }
         .ticket-seats,
         .ticket-prices,
@@ -77,6 +83,7 @@
         }
         .ticket-movie-image img{
             max-width: 150px;
+            border-radius: 10px;
         }
         .ticket-movie-desc{
             text-align: center;
@@ -84,6 +91,7 @@
         .ticket-bottom{
             display: flex;
             justify-content: center;
+            padding: 10px;
         }
         .ticket-bottom button{
             width: 30%;
@@ -102,34 +110,97 @@
         </div>
         <h2 class="nav-title">Hacktiv Studio</h2>
         <ul class="nav-menu">
-            <p>Hi, User</p>
-            <li><a href="./homePage.html" onclick="home()">Home</a></li>
-            <li><a href="" onclick="logOut()">Logout</a></li>
+            <p id="username">Hi, User</p>
+            <li><a onclick="home()">Home</a></li>
+            <li><a onclick="logOut()" id="logout">Logout</a></li>
         </ul>
     </nav>
+    <div class="ticket-title">
+        <h2>Your Ticket</h2>
+    </div>
     <div class="ticket-main-container">
         <div class="ticket-container">
             <div class="ticket-top">
-                <div class="ticket-movie-image">
-                    <img src="https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26HGSR.jpg" alt="">
+                <div class="ticket-movie-image" id="movieImage">
+                    <!-- <img src="" alt=""> -->
                 </div>
-                <div class="ticket-movie-desc">
-                    <h2>Nama Movie</h2>
-                    <p>Nama bioskop</p>
+                <div class="ticket-movie-desc" id="movieDesc">
+                    <!-- <h2>Nama Movie</h2>
+                    <p>Nama bioskop</p> -->
                 </div>
             </div>
             <div class="ticket-mid">
-                <div class="ticket-seats">
-                    <h3>Seats:</h3>
+                <div class="ticket-seats" id="movieSeats">
+                    <!-- <h3>Seats:</h3> -->
                 </div>
-                <div class="ticket-prices">
-                    <h3>Price:</h3>
+                <div class="ticket-prices" id="moviePrice">
+                    <!-- <h3>Price:</h3>
+                    <p>Rp. 50.000</p> -->
                 </div>
             </div>
             <div class="ticket-bottom">
-                <button type="button">Order</button>
+                <button type="button" onclick="payment()" id="paymentButton">Order</button>
+                <p id="message">Terima Kasih Telah Membayar</p>
             </div>
         </div>
     </div>
+    <script>
+        loadPage();
+        // let data = JSON.parse(localStorage.getItem("chosenFilm"))
+        // console.log(data["chosenCinema"])
+        // if(data["chosenCinema"] === undefined){
+        //     data["chosenCinema"] = "Puri Indah Mall"
+        //     localStorage.setItem("chosenFilm", JSON.stringify(data));
+        // }
+        // if(data["seatsChosen"] === undefined){
+        //     data["seatsChosen"] = ["A1", "B2"];
+        //     localStorage.setItem("chosenFilm", JSON.stringify(data));
+        // }
+
+        function loadPage(){
+            document.getElementById("paymentButton").hidden = false
+            document.getElementById("message").hidden = true
+            replaceUserName();
+            let data = JSON.parse(localStorage.getItem("chosenFilm")); // seatschosen
+            document.getElementById("movieImage").innerHTML = `<img src="${data.link}" alt="${data.name}">`;
+            document.getElementById("movieDesc").innerHTML = `<h3>${data.name}</h3><p>${data.chosenCinema}</p>`; // ubah tag p jadi nama bioskop
+            let seat = "<h3>Seats:</h3><h5>"
+            for(let i = 0; i < data.seatsChosen.length; i++){
+                if(i === data.seatsChosen.length - 1){
+                    seat += `${data.seatsChosen[i]}`
+                }else{
+                    seat += `${data.seatsChosen[i]}, `
+                }
+            }
+            seat += "</h5>"
+            document.getElementById("movieSeats").innerHTML = seat
+            document.getElementById("moviePrice").innerHTML = `<h3>Price:</h3><h5>Rp. ${data.seatsChosen.length * localStorage.getItem("price")}</h5>` // perlu replace value yang benar untuk seats chosen
+        }
+
+        function payment(){
+            document.getElementById("paymentButton").hidden = true
+            document.getElementById("message").hidden = false
+        }
+
+        function replaceUserName(){
+            let user = JSON.parse(localStorage.getItem("user"));
+            document.getElementById("username").innerText = "Hi, " + user.nama;
+        }
+
+        if(localStorage.getItem("price") === null){
+            localStorage.setItem("price", 50000)
+        }
+
+        function home(){
+            localStorage.setItem("chosenFilm", "");
+            window.location.href = "homePage.html"
+        }
+
+        function logOut(){
+            localStorage.setItem("user", "");
+            window.location.href = "index.html";
+        }
+
+    </script>
 </body>
 </html>

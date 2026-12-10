@@ -146,7 +146,7 @@
         </div>
         <h2 class="nav-title">Hacktiv Studio</h2>
         <ul class="nav-menu">
-            <p>Hi, User</p>
+            <p id="username">Hi, User</p>
             <li><a onclick="home()">Home</a></li>
             <li><a onclick="logOut()" id="logout">Logout</a></li>
         </ul>
@@ -180,13 +180,13 @@
     </div>
     
     <script>
-        // document.addEventListener("DOMContentLoaded", () => { // Validasi udah Login
-        //     const isLoggedIn = localStorage.getItem("user") !== null;
+        document.addEventListener("DOMContentLoaded", () => { // Validasi udah Login
+            const isLoggedIn = localStorage.getItem("user");
 
-        //     if (!isLoggedIn) {
-        //         window.location.replace("/index.html");
-        //     }
-        // }); // perlu di replace
+            if (!isLoggedIn) {
+                window.location.replace("index.html");
+            }
+        }); 
 
         const movies = [
             {name: "THE HUNGER GAMES SUNRISE ON THE REAPING", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26HGSR.jpg", rating: 4, tag: "now-playing", bioskop: ['PIM', 'CP']}, 
@@ -205,6 +205,7 @@
         function loadPage(){
             defaultMovieRating();
             defaultMovieList();
+            replaceUserName();
         }
         loadPage();
 
@@ -215,9 +216,9 @@
             let elemenCS = ""
             for(let data of localMovies){
                 if(data.tag === 'now-playing'){
-                    elemenNP += `<a href="" onclick="selectedFilm('${encodeURIComponent(JSON.stringify(data))}')">
+                    elemenNP += `<a onclick="selectedFilm('${encodeURIComponent(JSON.stringify(data))}')">
                                     <img src="${data.link}" alt="${data.name}">
-                                </a>` // TAMBAHKAN REFERENSI href
+                                </a>`
                                 
                 }else if(data.tag === 'coming-soon'){
                     elemenCS += `<img src="${data.link}" alt="${data.name}">`
@@ -238,9 +239,9 @@
             let elemenNP = ""
             for(let data of localMovies){
                 if(data.tag === 'now-playing' && data.rating >= chosenRating){
-                    elemenNP += `<a href="" onclick="selectedFilm('${encodeURIComponent(JSON.stringify(data))}')">
+                    elemenNP += `<a onclick="selectedFilm('${encodeURIComponent(JSON.stringify(data))}')">
                                     <img src="${data.link}" alt="${data.name}">
-                                </a>` // TAMBAHKAN REFERENSI href
+                                </a>`
                 }
             }
             nowPlaying.innerHTML = elemenNP;
@@ -253,6 +254,7 @@
 
         function selectedFilm(movie){
             localStorage.setItem("chosenFilm", decodeURIComponent(movie));
+            window.location.href = "bioskop.html";
         }
 
         function home(){
@@ -261,7 +263,13 @@
         }
 
         function logOut(){
+            localStorage.setItem("user", "");
             window.location.href = "index.html";
+        }
+
+        function replaceUserName(){
+            let user = JSON.parse(localStorage.getItem("user"));
+            document.getElementById("username").innerText = "Hi, " + user.nama;
         }
         // localStorage.clear();
     </script>
