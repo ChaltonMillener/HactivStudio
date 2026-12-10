@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap"
+        rel="stylesheet">
+    <title>Seating</title>
+    <link rel="stylesheet" href="seating.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://pbs.twimg.com/profile_images/1303645505465974785/BAedfmOT_400x400.jpg" alt="Hacktiv Logo">
+        </div>
+        <h2 class="nav-title">Hacktiv Studio</h2>
+        <ul class="nav-menu">
+            <p id="username">Hi, User</p>
+            <li><a onclick="home()">Home</a></li>
+            <li><a onclick="logOut()" id="logout">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="pagebox">
+        <div class="header">
+            <a href="bioskop.html" class="back" aria-label="Kembali">←</a>
+            <h2>Pilih Kursi Kamu</h2>
+        </div>
+        <div class="wrapper">
+            <div class="seatbox">
+                <div class="legend">
+                    <span class="legend-item">
+                        <span class="box"></span>
+                        Tersedia
+                    </span>
+
+                    <span class="legend-item">
+                        <span class="box chosen"></span>
+                        Dipilih
+                    </span>
+                </div>
+
+                <div class="screen">
+                    <p>Area Layar</p>
+                </div>
+
+                <div class="buttonbox">
+                    <h3>A</h3>
+                    <button class="button">A1</button>
+                    <button class="button">A2</button>
+                    <button class="button">A3</button>
+                    <button class="button">A4</button>
+                    <button class="button">A5</button>
+                    <button class="button">A6</button>
+                </div>
+
+                <div class="buttonbox">
+                    <h3>B</h3>
+                    <button class="button">B1</button>
+                    <button class="button">B2</button>
+                    <button class="button">B3</button>
+                    <button class="button">B4</button>
+                    <button class="button">B5</button>
+                    <button class="button">B6</button>
+                </div>
+
+                <div class="buttonbox">
+                    <h3>C</h3>
+                    <button class="button">C1</button>
+                    <button class="button">C2</button>
+                    <button class="button">C3</button>
+                    <button class="button">C4</button>
+                    <button class="button">C5</button>
+                    <button class="button">C6</button>
+                </div>
+
+                <div class="buttonbox">
+                    <h3>D</h3>
+                    <button class="button">D1</button>
+                    <button class="button">D2</button>
+                    <button class="button">D3</button>
+                    <button class="button">D4</button>
+                    <button class="button">D5</button>
+                    <button class="button">D6</button>
+                </div>
+
+                <div class="buttonbox">
+                    <h3>E</h3>
+                    <button class="button">E1</button>
+                    <button class="button">E2</button>
+                    <button class="button">E3</button>
+                    <button class="button">E4</button>
+                    <button class="button">E5</button>
+                    <button class="button">E6</button>
+                </div>
+
+                <div class="buttonbox">
+                    <h3>F</h3>
+                    <button class="button">F1</button>
+                    <button class="button">F2</button>
+                    <button class="button">F3</button>
+                    <button class="button">F4</button>
+                    <button class="button">F5</button>
+                    <button class="button">F6</button>
+                </div>
+            </div>
+
+            <div class="infobox">
+                <div class="movies">
+                    <img src="https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26ADOY.jpg"
+                        alt="Avengers Doomsday">
+                    <div class="info">
+                        <h3>AVENGERS: DOOMSDAY</h3>
+                        <span class="info-row">
+                            <span>🎦</span> Hacktiv Studio
+                        </span>
+                        <span class="info-row">
+                            <span>📍</span> Pondok Indah Mall
+                        </span>
+                    </div>
+                </div>
+                <p>0 kursi terpilih</p>
+                <p>Kursi: -</p>
+                <div class="actions">
+                    <button class="actionbutton">Hapus pilihan</button>
+                    <button class="actionbutton next">Lanjut</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="seating.js"></script>
+</body>
+
+</html>
