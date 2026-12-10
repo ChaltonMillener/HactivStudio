@@ -157,6 +157,12 @@ body {
 
 /* the seats CSS */
 
+.seatgrid {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
 .buttonbox {
     display: flex;
     align-items: center;

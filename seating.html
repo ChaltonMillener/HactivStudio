@@ -26,7 +26,7 @@
     </nav>
     <div class="pagebox">
         <div class="header">
-            <a href="bioskop.html" class="back" aria-label="Kembali">←</a>
+            <a href="bioskop.html" class="back" aria-label="Kembali" onclick="backToBioskop()">←</a>
             <h2>Pilih Kursi Kamu</h2>
         </div>
         <div class="wrapper">
@@ -46,87 +46,29 @@
                 <div class="screen">
                     <p>Area Layar</p>
                 </div>
+                <div id="seatGrid" class="seatgrid">
 
-                <div class="buttonbox">
-                    <h3>A</h3>
-                    <button class="button">A1</button>
-                    <button class="button">A2</button>
-                    <button class="button">A3</button>
-                    <button class="button">A4</button>
-                    <button class="button">A5</button>
-                    <button class="button">A6</button>
-                </div>
-
-                <div class="buttonbox">
-                    <h3>B</h3>
-                    <button class="button">B1</button>
-                    <button class="button">B2</button>
-                    <button class="button">B3</button>
-                    <button class="button">B4</button>
-                    <button class="button">B5</button>
-                    <button class="button">B6</button>
-                </div>
-
-                <div class="buttonbox">
-                    <h3>C</h3>
-                    <button class="button">C1</button>
-                    <button class="button">C2</button>
-                    <button class="button">C3</button>
-                    <button class="button">C4</button>
-                    <button class="button">C5</button>
-                    <button class="button">C6</button>
-                </div>
-
-                <div class="buttonbox">
-                    <h3>D</h3>
-                    <button class="button">D1</button>
-                    <button class="button">D2</button>
-                    <button class="button">D3</button>
-                    <button class="button">D4</button>
-                    <button class="button">D5</button>
-                    <button class="button">D6</button>
-                </div>
-
-                <div class="buttonbox">
-                    <h3>E</h3>
-                    <button class="button">E1</button>
-                    <button class="button">E2</button>
-                    <button class="button">E3</button>
-                    <button class="button">E4</button>
-                    <button class="button">E5</button>
-                    <button class="button">E6</button>
-                </div>
-
-                <div class="buttonbox">
-                    <h3>F</h3>
-                    <button class="button">F1</button>
-                    <button class="button">F2</button>
-                    <button class="button">F3</button>
-                    <button class="button">F4</button>
-                    <button class="button">F5</button>
-                    <button class="button">F6</button>
                 </div>
             </div>
 
             <div class="infobox">
                 <div class="movies">
-                    <img src="https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26ADOY.jpg"
-                        alt="Avengers Doomsday">
+                    <img id="poster" src="" alt="">
                     <div class="info">
-                        <h3>AVENGERS: DOOMSDAY</h3>
+                        <h3 id="movieName">Loading...</h3>
                         <span class="info-row">
                             <span>🎦</span> Hacktiv Studio
                         </span>
                         <span class="info-row">
-                            <span>📍</span> Pondok Indah Mall
+                            <span>📍</span> <span id="movieLocation">Pondok Indah Mall</span>
                         </span>
                     </div>
                 </div>
-                <p>0 kursi terpilih</p>
-                <p>Kursi: -</p>
+                <p><span id="seatCount">0</span> kursi terpilih</p>
+                <p>Kursi: <span id="seatList">-</span></p>
                 <div class="actions">
-                    <button class="actionbutton">Hapus pilihan</button>
-                    <button class="actionbutton next">Lanjut</button>
+                    <button class="actionbutton" onclick="clearSeats()">Hapus pilihan</button>
+                    <button class="actionbutton next" onclick="submitSeats()">Lanjut</button>
                 </div>
             </div>
 

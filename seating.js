@@ -1,14 +1,105 @@
-// const movies = [{name: "THE HUNGER GAMES SUNRISE ON THE REAPING", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26HGSR.jpg", rating: 4, tag: "now-playing", bioskop: ['PIM', 'CP']}, 
+let chosenFilm = JSON.parse(localStorage.getItem("chosenFilm"));
 
-// {name: "GODZILLA MINUS ZERO", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26GMZO.jpg", rating: 3, tag: "now-playing", bioskop: ['PIM', 'Sency']}, 
+const rows = ["A", "B", "C", "D", "E", "F"];
+const seatsPerRow = 6;
 
-// {name: "BABY SHARK CHRISTMAS SPECIAL THE SANTA CONTEST", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26BSCS.jpg", rating: 5, tag: "now-playing", bioskop: ['CP', 'Sency']}, 
+function renderMovieInfo(){
+    document.getElementById("poster").src = chosenFilm.link;
+    document.getElementById("poster").alt = chosenFilm.name;
+    document.getElementById("movieName").innerText = chosenFilm.name;
+    document.getElementById("movieLocation").innerText = chosenFilm.chosenCinema;
+}
 
-// {name: "AVENGERS DOOMSDAY", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26ADOY.jpg", tag: "coming-soon"}, 
+function renderSeats() {
+    let html = "";
 
-// {name: "DUNE PART THREE", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26DPTE.jpg", tag: "coming-soon"}, 
+    for (let row of rows) {
+        html += `<div class="buttonbox"><h3>${row}</h3>`;
 
-// {name: "DESEMBER JANI", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/16DJAI.jpg", tag: "coming-soon"}]
+        for (let i = 1; i <= seatsPerRow; i++) {
+            let seat = row + i;
 
-let movie = {name: "GODZILLA MINUS ZERO", link: "https://nos.jkt-1.neo.id/media.cinema21.co.id/movie-images/26GMZO.jpg", rating: 3, tag: "now-playing", chosenCinema: "Pondok Indah Mall"}
+            let seatClass = "button";
+            if (chosenFilm.seatsChosen.includes(seat)) {
+                seatClass = "button selected";
+            }
 
+            html += `<button class="${seatClass}" onclick="chooseSeat('${seat}')">${seat}</button>`;
+        }
+
+        html += `</div>`;
+    }
+
+    document.getElementById("seatGrid").innerHTML = html;
+}
+
+function renderSummary() {
+    document.getElementById("seatCount").innerText = chosenFilm.seatsChosen.length;
+
+    let seatText = "-";
+    if (chosenFilm.seatsChosen.length > 0) {
+        seatText = chosenFilm.seatsChosen.join(", ");
+    }
+    document.getElementById("seatList").innerText = seatText;
+}
+
+function chooseSeat(seat) {
+    if (chosenFilm.seatsChosen.includes(seat)) {
+        let index = chosenFilm.seatsChosen.indexOf(seat);
+        chosenFilm.seatsChosen.splice(index, 1);
+    } else {
+        chosenFilm.seatsChosen.push(seat);
+    }
+
+    renderSeats();
+    renderSummary();
+}
+
+function clearSeats() {
+    chosenFilm.seatsChosen = [];
+    renderSeats();
+    renderSummary();
+}
+
+function submitSeats() {
+    if (chosenFilm.seatsChosen.length === 0) {
+        alert("Pilih minimal 1 kursi terlebih dahulu!");
+        return;
+    }
+
+    localStorage.setItem("chosenFilm", JSON.stringify(chosenFilm));
+    window.location.href = "ticketPage.html";
+}
+
+function backToBioskop() {
+    chosenFilm.seatsChosen = [];
+    localStorage.setItem("chosenFilm", JSON.stringify(chosenFilm));
+}
+
+function home(){
+    localStorage.setItem("chosenFilm", "");
+    window.location.href = "homePage.html"
+}
+
+function logOut(){
+    localStorage.setItem("user", "");
+    window.location.href = "index.html";
+}
+
+function replaceUserName(){
+    let user = JSON.parse(localStorage.getItem("user"));
+    document.getElementById("username").innerText = "Hi, " + user.nama;
+}
+
+function loadPage(){
+    if (!chosenFilm.seatsChosen){
+        chosenFilm.seatsChosen = [];
+    }
+    renderMovieInfo();
+    renderSeats();
+    renderSummary();
+    replaceUserName();
+}
+
+
+loadPage();
