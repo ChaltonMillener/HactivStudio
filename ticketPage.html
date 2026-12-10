@@ -5,12 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment & Ticketing</title>
     <style>
-        * {
+        *{
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            background-color: #FBFAF5;
             font-family: "Google Sans Flex"
+        }
+        body{
+            background: linear-gradient(
+                115deg,
+                #ffffff 0%,
+                #f1fcfd 45%,
+                #d2f6f9 100%
+            );
         }
         .navbar{
             display: flex;
@@ -20,6 +27,7 @@
             width: 100%;
             overflow: hidden;
             top: 0;
+            backdrop-filter: blur(10px);
         }
         .navbar div{
             padding: 14px 16px;
