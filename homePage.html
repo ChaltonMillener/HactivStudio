@@ -147,8 +147,8 @@
         <h2 class="nav-title">Hacktiv Studio</h2>
         <ul class="nav-menu">
             <p>Hi, User</p>
-            <li><a href="./homePage.html" onclick="home()">Home</a></li>
-            <li><a href="" onclick="logOut()">Logout</a></li>
+            <li><a onclick="home()">Home</a></li>
+            <li><a onclick="logOut()" id="logout">Logout</a></li>
         </ul>
     </nav>
     <div class="movie-outer">
@@ -257,10 +257,11 @@
 
         function home(){
             localStorage.setItem("chosenFilm", "");
+            window.location.href = "homePage.html"
         }
 
         function logOut(){
-            console.log("Hai ini logout")
+            window.location.href = "index.html";
         }
         // localStorage.clear();
     </script>
