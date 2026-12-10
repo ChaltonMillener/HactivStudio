@@ -39,26 +39,26 @@
 //   },
 // ];
 
-// let cinemaList = {
-//   PIM: {
-//     name: "PIM",
-//     reName: "Pondok Indah Mall",
-//     image:
-//       "https://awsimages.detik.net.id/community/media/visual/2021/02/04/dev-pondok-indah-mall-bertabur-acara-seru-saat-liburan-sekolah.jpeg?w=1200",
-//   },
-//   CP: {
-//     name: "CP",
-//     reName: "Central Park",
-//     image:
-//       "https://upload.wikimedia.org/wikipedia/commons/5/59/Central_Park_Mall_Jakarta.jpg",
-//   },
-//   Sency: {
-//     name: "Sency",
-//     reName: "Senayan City",
-//     image:
-//       "https://media-cdn.tripadvisor.com/media/photo-s/04/59/52/26/senayan-city-mall.jpg",
-//   },
-// };
+let cinemaList = {
+  PIM: {
+    name: "PIM",
+    reName: "Pondok Indah Mall",
+    image:
+      "https://awsimages.detik.net.id/community/media/visual/2021/02/04/dev-pondok-indah-mall-bertabur-acara-seru-saat-liburan-sekolah.jpeg?w=1200",
+  },
+  CP: {
+    name: "CP",
+    reName: "Central Park",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/5/59/Central_Park_Mall_Jakarta.jpg",
+  },
+  Sency: {
+    name: "Sency",
+    reName: "Senayan City",
+    image:
+      "https://media-cdn.tripadvisor.com/media/photo-s/04/59/52/26/senayan-city-mall.jpg",
+  },
+};
 
 // Function menampilkan rating dengan bintang
 function displayRating(rating) {
