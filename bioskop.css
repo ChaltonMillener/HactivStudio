@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: #222;
+}
+
+/* NAVBAR JAMES - TIDAK DIUBAH */
+.navbar {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid black;
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+  top: 0;
+  backdrop-filter: blur(10px);
+}
+
+.navbar div {
+  padding: 14px 16px;
+}
+
+.nav-logo img {
+  width: 60px;
+  border-radius: 20px;
+}
+
+.nav-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: black;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.nav-logo {
+  display: flex;
+  flex: 1;
+}
+
+/* HEADER CINEMA BOOKING */
+header {
+  position: relative;
+  background-color: #222;
+  color: white;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  margin-top: 90px;
+}
+
+header h1 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+
+#backButton {
+  background-color: white;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#backButton:hover {
+  background-color: #222;
+  color: white;
+  border-color: #222;
+}
+
+/* MAIN CONTENT */
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.box-film-terpilih {
+  margin-bottom: 40px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.film-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.film-card p:first-of-type {
+  color: #f5a623;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.film-card img {
+  width: 120px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.film-card h3 {
+  margin-bottom: 10px;
+}
+
+.cinema-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.cinema-card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.cinema-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.cinema-card h3 {
+  margin-bottom: 15px;
+}
+
+.cinema-card button {
+  width: 100%;
+  background-color: #222;
+  color: white;
+}
+
+.cinema-card button:hover {
+  background-color: #444;
+}
+
+.movie-status {
+  display: inline-block;
+  background-color: #d1fae5;
+  color: #047857;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+
+  .film-card {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .film-card img {
+    width: 100px;
+    height: 145px;
+  }
+}

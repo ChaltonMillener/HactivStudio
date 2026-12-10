@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="bioskop.css" />
+
+    <title>Cinema Booking - Pilih Bioskop</title>
+  </head>
+
+  <body>
+    <!-- Navbar dari HomePage.html -->
+    <nav class="navbar">
+      <div class="nav-logo">
+        <a href="homePage.html">
+          <img
+            src="https://pbs.twimg.com/profile_images/1303645505465974785/BAedfmOT_400x400.jpg"
+            alt="Hacktiv Logo"
+          />
+        </a>
+      </div>
+
+      <h2 class="nav-title">Hacktiv Studio</h2>
+    </nav>
+
+    <!-- Header untuk pilih bioskop -->
+    <header>
+      <button onclick="kembali()" id="backButton">&#8592; Kembali</button>
+      <h1>Cinema Booking</h1>
+    </header>
+
+    <!-- Kontennya-->
+    <main>
+      <div class="box-film-terpilih">
+        <h2>Film yang Dipilih</h2>
+        <div class="film-card" id="movieContainer"></div>
+      </div>
+
+      <div class="box-pilih-bioskop">
+        <h2>Pilih Lokasi Bioskop</h2>
+        <div class="cinema-list" id="cinemaContainer"></div>
+      </div>
+    </main>
+
+    <script src="bioskop.js"></script>
+  </body>
+</html>
