@@ -39,26 +39,26 @@
 //   },
 // ];
 
-let cinemaList = {
-  PIM: {
-    name: "PIM",
-    reName: "Pondok Indah Mall",
-    image:
-      "https://awsimages.detik.net.id/community/media/visual/2021/02/04/dev-pondok-indah-mall-bertabur-acara-seru-saat-liburan-sekolah.jpeg?w=1200",
-  },
-  CP: {
-    name: "CP",
-    reName: "Central Park",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/5/59/Central_Park_Mall_Jakarta.jpg",
-  },
-  Sency: {
-    name: "Sency",
-    reName: "Senayan City",
-    image:
-      "https://media-cdn.tripadvisor.com/media/photo-s/04/59/52/26/senayan-city-mall.jpg",
-  },
-};
+// let cinemaList = {
+//   PIM: {
+//     name: "PIM",
+//     reName: "Pondok Indah Mall",
+//     image:
+//       "https://awsimages.detik.net.id/community/media/visual/2021/02/04/dev-pondok-indah-mall-bertabur-acara-seru-saat-liburan-sekolah.jpeg?w=1200",
+//   },
+//   CP: {
+//     name: "CP",
+//     reName: "Central Park",
+//     image:
+//       "https://upload.wikimedia.org/wikipedia/commons/5/59/Central_Park_Mall_Jakarta.jpg",
+//   },
+//   Sency: {
+//     name: "Sency",
+//     reName: "Senayan City",
+//     image:
+//       "https://media-cdn.tripadvisor.com/media/photo-s/04/59/52/26/senayan-city-mall.jpg",
+//   },
+// };
 
 // Function menampilkan rating dengan bintang
 function displayRating(rating) {
@@ -76,7 +76,7 @@ function displayRating(rating) {
 }
 
 // Dummy testing
-// let filmTerpilih = movies[1];
+// let filmTerpilih = movies[2];
 
 // ==== real testing dari homePage ====
 let filmTerpilih = JSON.parse(localStorage.getItem("chosenFilm") || "null");
@@ -123,23 +123,18 @@ function chosenCinema(film, cinema) {
     return;
   }
 
-  let result = {
-    name: film.name,
-    rating: film.rating,
-    tag: film.tag,
-    link: film.link,
-    bioskop: selectedCinema.reName,
-  };
+  // Menambahkan bioskop yang dipilih ke object film
+  film.chosenCinema = selectedCinema.reName;
 
-  // Menyimpan film dan bioskop yang dipilih
-  localStorage.setItem("chosenCinema", JSON.stringify(result));
+  // Menyimpan kembali object film ke localStorage
+  localStorage.setItem("chosenFilm", JSON.stringify(film));
 
   console.log("Bioskop berhasil dipilih!");
-  console.log(result);
+  console.log(film);
 
   window.location.href = "seating.html";
 
-  return result;
+  return film;
 }
 
 // Function back to Homepage
