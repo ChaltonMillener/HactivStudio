@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Ticketing</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Google Sans Flex"
+        }
+        body{
+            background: linear-gradient(
+                115deg,
+                #ffffff 0%,
+                #f1fcfd 45%,
+                #d2f6f9 100%
+            );
+        }
+        .navbar{
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid black;
+            position: fixed;
+            width: 100%;
+            overflow: hidden;
+            top: 0;
+            backdrop-filter: blur(10px);
+        }
+        .navbar div{
+            padding: 14px 16px;
+        }
+        .nav-logo img{
+            width: 60px;
+            border-radius: 20px;
+        }
+        .nav-title{
+            color: black;
+            text-align: center;
+        }
+        .nav-logo{
+            display: flex;
+            flex: 1;
+        }
+        .nav-menu{
+            list-style-type: none;
+            margin: 0;
+            padding: 0 10px 0 0;
+            display: flex;
+            flex: 1;
+            justify-content: flex-end;
+        }
+        .nav-menu p,
+        .nav-menu li a{
+            display: block;
+            color: black;
+            text-decoration: none;
+            padding: 14px 16px;
+        }
+        .nav-menu li a:hover{
+            background-color: #111111;
+            color: white;
+            border-radius: 20px;
+        }
+        .ticket-title{
+            margin-top: 120px;
+            text-align: center;
+        }
+        .ticket-main-container{
+            margin-top: 20px;
+        }
+        .ticket-container{
+            max-width: 500px;
+            margin: auto;
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 10px;
+        }
+        .ticket-top,
+        .ticket-mid{
+            display: flex;
+            padding: 10px;
+        }
+        .ticket-seats,
+        .ticket-prices,
+        .ticket-movie-desc,
+        .ticket-movie-image{
+            width: 50%;
+        }
+        .ticket-movie-image img{
+            max-width: 150px;
+            border-radius: 10px;
+        }
+        .ticket-movie-desc{
+            text-align: center;
+        }
+        .ticket-bottom{
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+        }
+        .ticket-bottom button{
+            width: 30%;
+            border-radius: 5px;
+            background-color: blue;
+            border: none;
+            color: white;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://pbs.twimg.com/profile_images/1303645505465974785/BAedfmOT_400x400.jpg" alt="Hacktiv Logo">
+        </div>
+        <h2 class="nav-title">Hacktiv Studio</h2>
+        <ul class="nav-menu">
+            <p id="username">Hi, User</p>
+            <li><a onclick="home()">Home</a></li>
+            <li><a onclick="logOut()" id="logout">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="ticket-title">
+        <h2>Your Ticket</h2>
+    </div>
+    <div class="ticket-main-container">
+        <div class="ticket-container">
+            <div class="ticket-top">
+                <div class="ticket-movie-image" id="movieImage">
+                    <!-- <img src="" alt=""> -->
+                </div>
+                <div class="ticket-movie-desc" id="movieDesc">
+                    <!-- <h2>Nama Movie</h2>
+                    <p>Nama bioskop</p> -->
+                </div>
+            </div>
+            <div class="ticket-mid">
+                <div class="ticket-seats" id="movieSeats">
+                    <!-- <h3>Seats:</h3> -->
+                </div>
+                <div class="ticket-prices" id="moviePrice">
+                    <!-- <h3>Price:</h3>
+                    <p>Rp. 50.000</p> -->
+                </div>
+            </div>
+            <div class="ticket-bottom">
+                <button type="button" onclick="payment()" id="paymentButton">Order</button>
+                <p id="message">Terima Kasih Telah Membayar</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        loadPage();
+        // let data = JSON.parse(localStorage.getItem("chosenFilm"))
+        // console.log(data["chosenCinema"])
+        // if(data["chosenCinema"] === undefined){
+        //     data["chosenCinema"] = "Puri Indah Mall"
+        //     localStorage.setItem("chosenFilm", JSON.stringify(data));
+        // }
+        // if(data["seatsChosen"] === undefined){
+        //     data["seatsChosen"] = ["A1", "B2"];
+        //     localStorage.setItem("chosenFilm", JSON.stringify(data));
+        // }
+
+        function loadPage(){
+            document.getElementById("paymentButton").hidden = false
+            document.getElementById("message").hidden = true
+            replaceUserName();
+            let data = JSON.parse(localStorage.getItem("chosenFilm")); // seatschosen
+            document.getElementById("movieImage").innerHTML = `<img src="${data.link}" alt="${data.name}">`;
+            document.getElementById("movieDesc").innerHTML = `<h3>${data.name}</h3><p>${data.chosenCinema}</p>`; // ubah tag p jadi nama bioskop
+            let seat = "<h3>Seats:</h3><h5>"
+            for(let i = 0; i < data.seatsChosen.length; i++){
+                if(i === data.seatsChosen.length - 1){
+                    seat += `${data.seatsChosen[i]}`
+                }else{
+                    seat += `${data.seatsChosen[i]}, `
+                }
+            }
+            seat += "</h5>"
+            document.getElementById("movieSeats").innerHTML = seat
+            document.getElementById("moviePrice").innerHTML = `<h3>Price:</h3><h5>Rp. ${data.seatsChosen.length * localStorage.getItem("price")}</h5>` // perlu replace value yang benar untuk seats chosen
+        }
+
+        function payment(){
+            document.getElementById("paymentButton").hidden = true
+            document.getElementById("message").hidden = false
+        }
+
+        function replaceUserName(){
+            let user = JSON.parse(localStorage.getItem("user"));
+            document.getElementById("username").innerText = "Hi, " + user.nama;
+        }
+
+        if(localStorage.getItem("price") === null){
+            localStorage.setItem("price", 50000)
+        }
+
+        function home(){
+            localStorage.setItem("chosenFilm", "");
+            window.location.href = "homePage.html"
+        }
+
+        function logOut(){
+            localStorage.setItem("user", "");
+            window.location.href = "index.html";
+        }
+
+    </script>
+</body>
+</html>
