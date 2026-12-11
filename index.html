@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HACKTIV STUDIO</title>
+
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Logo EHACKTIVE STUDIO -->
+    <header class="header">
+        <div class="cinema-logo">
+            <span>HACKTIV STUDIO</span>
+        </div>
+    </header>
+
+    <!-- Login Container -->
+    <main class="login-container">
+
+        <!-- Logo MTIX -->
+        <div class="mtix-logo">
+        </div>
+
+        <h1>Hai, senang ketemu lagi!</h1>
+
+        <!-- Login Form -->
+        <form class="login-form" id="loginForm">
+
+            <!-- Nomor Telepon -->
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Nama"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <!-- PIN -->
+            <div class="input-group pin-group">
+                <input
+                    type="password"
+                    id="pin"
+                    placeholder="Masukkan PIN kamu"
+                    inputmode="numeric"
+                    maxlength="12"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <!-- Toggle PIN -->
+                <button
+                    type="button"
+                    class="toggle-pin"
+                    id="togglePin"
+                    aria-label="Tampilkan PIN"
+                >
+                    <svg id="eyeIcon"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="26"
+                        height="26"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Login Button -->
+            <button
+                type="button"
+                class="login-button"
+                id="loginButton"
+                onclick="log_user()"
+            >
+                Login
+            </button>
+        </form>
+
+        <!-- Register -->
+        <div class="register-text">
+            Gak punya akun?
+            <a href="regist.html">Yuk, buat akun</a>
+        </div>
+        
+
+    </main>
+
+    <script src="index.js"></script>
+
+</body>
+</html>

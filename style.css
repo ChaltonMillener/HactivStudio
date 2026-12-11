@@ -1,0 +1,255 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        115deg,
+        #ffffff 0%,
+        #f1fcfd 45%,
+        #d2f6f9 100%
+    );
+
+    color: #303030;
+}
+
+/* HEADER */
+.header {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+}
+
+.cinema-logo {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+    letter-spacing: -1px;
+}
+
+.cinema-logo span {
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* MAIN CONTAINER */
+.login-container {
+    width: 100%;
+    max-width: 622px;
+
+    margin: 0 auto;
+    padding-top: 210px;
+}
+
+/* MTIX LOGO */
+.mtix-logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    color: #252525;
+    margin-bottom: 25px;
+}
+
+.mtix-logo span {
+    color: #00b7b0;
+}
+
+/* TITLE */
+.login-container h1 {
+    font-size: 28px;
+    font-weight: 600;
+
+    margin-bottom: 30px;
+}
+
+/* FORM */
+.login-form {
+    background: rgba(255, 255, 255, 0.45);
+
+    padding: 29px 28px;
+    border-radius: 11px;
+
+    width: 100%;
+}
+
+/* INPUT GROUP */
+.input-group {
+    position: relative;
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 76px;
+
+    padding: 0 23px;
+
+    border: 1px solid #a6e9e9;
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.45);
+
+    font-family: inherit;
+    font-size: 18px;
+    color: #333;
+
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.input-group input::placeholder {
+    color: #777;
+}
+
+.input-group input:focus {
+    border-color: #00aaa5;
+    background: #f0fbfb;
+}
+
+/* PIN INPUT */
+.pin-group input {
+    padding-right: 65px;
+    border-color: #00aaa5;
+}
+
+/* EYE BUTTON */
+.toggle-pin {
+    position: absolute;
+
+    right: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: none;
+    border: none;
+
+    color: #444;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #777;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: not-allowed;
+    transition: 0.3s ease;
+}
+
+.login-button:not(:disabled) {
+    background: #00aaa5;
+    cursor: pointer;
+}
+
+.login-button:not(:disabled):hover {
+    background: #008f8b;
+}
+
+/* FORGOT PIN */
+.forgot-pin {
+    display: block;
+
+    text-align: center;
+    margin-top: 30px;
+
+    color: #00a9a5;
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* REGISTER */
+.register-text {
+    text-align: center;
+    margin-top: 30px;
+
+    font-size: 16px;
+    color: #444;
+}
+
+.register-text a {
+    color: #00a9a5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-text a:hover,
+.forgot-pin:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .header {
+        top: 20px;
+        left: 20px;
+    }
+
+    .cinema-logo {
+        font-size: 20px;
+    }
+
+    .login-container {
+        max-width: 100%;
+        padding: 150px 22px 40px;
+    }
+
+    .mtix-logo {
+        font-size: 30px;
+    }
+
+    .login-container h1 {
+        font-size: 23px;
+        margin-bottom: 25px;
+    }
+
+    .login-form {
+        padding: 22px 18px;
+    }
+
+    .input-group input {
+        height: 62px;
+        font-size: 16px;
+    }
+
+    .register-text {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .login-container h1 {
+        font-size: 21px;
+    }
+
+    .login-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
