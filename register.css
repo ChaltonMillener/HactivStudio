@@ -1,0 +1,59 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+
+    background: linear-gradient(
+        115deg,
+        #ffffff 0%,
+        #f1fcfd 45%,
+        #d2f6f9 100%
+    );
+}
+
+.container {
+    width: 320px;
+    margin: 80px auto;
+    padding: 25px;
+    background-color: rgb(215, 211, 211);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #00b7b0;;
+    color: white;
+    cursor: pointer;
+}
+
+#userList {
+    padding-left: 20px;
+}
+
+#userList li {
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+}
