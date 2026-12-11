@@ -82,12 +82,12 @@ function home(){
 }
 
 function logOut(){
-    localStorage.setItem("user", "");
+    localStorage.setItem("logUser", "");
     window.location.href = "index.html";
 }
 
 function replaceUserName(){
-    let user = JSON.parse(localStorage.getItem("user"));
+    let user = JSON.parse(localStorage.getItem("logUser"));
     document.getElementById("username").innerText = "Hi, " + user.nama;
 }
 

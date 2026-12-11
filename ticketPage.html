@@ -153,6 +153,9 @@
         </div>
     </div>
     <script>
+        if(localStorage.getItem("price") === null){
+            localStorage.setItem("price", 50000)
+        }
         loadPage();
         // let data = JSON.parse(localStorage.getItem("chosenFilm"))
         // console.log(data["chosenCinema"])
@@ -191,12 +194,8 @@
         }
 
         function replaceUserName(){
-            let user = JSON.parse(localStorage.getItem("user"));
+            let user = JSON.parse(localStorage.getItem("logUser"));
             document.getElementById("username").innerText = "Hi, " + user.nama;
-        }
-
-        if(localStorage.getItem("price") === null){
-            localStorage.setItem("price", 50000)
         }
 
         function home(){
@@ -205,7 +204,7 @@
         }
 
         function logOut(){
-            localStorage.setItem("user", "");
+            localStorage.setItem("logUser", "");
             window.location.href = "index.html";
         }
 
