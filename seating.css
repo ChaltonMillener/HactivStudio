@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    font-family: "Google Sans Flex";
+    box-sizing: border-box;
+    padding: 0;
+}
+
+/* Navbar CSS */
+.navbar {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid black;
+    position: fixed;
+    width: 100%;
+    overflow: hidden;
+    top: 0;
+    backdrop-filter: blur(10px);
+}
+
+.navbar div {
+    padding: 14px 16px;
+}
+
+.nav-logo img {
+    width: 60px;
+    border-radius: 20px;
+}
+
+.nav-title {
+    color: black;
+    text-align: center;
+}
+
+.nav-logo {
+    display: flex;
+    flex: 1;
+}
+
+.nav-menu {
+    list-style-type: none;
+    margin: 0;
+    padding: 0 10px 0 0;
+    display: flex;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.nav-menu p,
+.nav-menu li a {
+    display: block;
+    color: black;
+    text-decoration: none;
+    padding: 14px 16px;
+}
+
+.nav-menu li a:hover {
+    background-color: #111111;
+    color: white;
+    border-radius: 20px;
+}
+
+body {
+    background: linear-gradient(115deg,
+            #ffffff 0%,
+            #f1fcfd 45%,
+            #d2f6f9 100%);
+    min-height: 100vh;
+    padding-top: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* header CSS */
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.back {
+    text-decoration: none;
+    color: inherit;
+    font-size: 28px;
+}
+
+.back:hover {
+    color: teal;
+}
+
+/* Page container CSS */
+.pagebox {
+    padding: 40px 0;
+}
+
+
+
+/* The container of the two boxes CSS */
+.wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+
+/* The seats box CSS */
+.seatbox {
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+    gap: 10px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+/* legend CSS */
+
+.legend {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.box {
+    width: 14px;
+    height: 14px;
+    border-radius: 1px;
+    background-color: lightgray;
+    border: 1px solid #bbb;
+}
+
+.box.chosen {
+    background-color: teal;
+}
+
+
+/* screen CSS */
+
+.screen {
+    background-color: grey;
+    text-align: center;
+    padding: 10px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+/* the seats CSS */
+
+.seatgrid {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.buttonbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.buttonbox h3 {
+    width: 20px;
+    text-align: center;
+}
+
+.buttonbox .button {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    background-color: lightgray;
+    cursor: pointer;
+}
+
+.buttonbox .button:hover {
+    background-color: orange;
+}
+
+.buttonbox .button.selected {
+    background-color: teal;
+}
+
+
+/* the info box CSS */
+.infobox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+/* the contents of infobox CSS */
+
+.infobox img {
+    width: 90px;
+}
+
+/* the contents CSS*/
+.movies {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-row{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* action buttons CSS */
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.actions .actionbutton {
+    flex: 1;
+    cursor: pointer;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+.actions .actionbutton.next {
+    background-color: teal;
+    color: white;
+    border: none;
+}

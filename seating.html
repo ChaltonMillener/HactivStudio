@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap"
+        rel="stylesheet">
+    <title>Seating</title>
+    <link rel="stylesheet" href="seating.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <img src="https://pbs.twimg.com/profile_images/1303645505465974785/BAedfmOT_400x400.jpg" alt="Hacktiv Logo">
+        </div>
+        <h2 class="nav-title">Hacktiv Studio</h2>
+        <ul class="nav-menu">
+            <p id="username">Hi, User</p>
+            <li><a onclick="home()">Home</a></li>
+            <li><a onclick="logOut()" id="logout">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="pagebox">
+        <div class="header">
+            <a href="bioskop.html" class="back" aria-label="Kembali" onclick="backToBioskop()">←</a>
+            <h2>Pilih Kursi Kamu</h2>
+        </div>
+        <div class="wrapper">
+            <div class="seatbox">
+                <div class="legend">
+                    <span class="legend-item">
+                        <span class="box"></span>
+                        Tersedia
+                    </span>
+
+                    <span class="legend-item">
+                        <span class="box chosen"></span>
+                        Dipilih
+                    </span>
+                </div>
+
+                <div class="screen">
+                    <p>Area Layar</p>
+                </div>
+                <div id="seatGrid" class="seatgrid">
+
+                </div>
+            </div>
+
+            <div class="infobox">
+                <div class="movies">
+                    <img id="poster" src="" alt="">
+                    <div class="info">
+                        <h3 id="movieName">Loading...</h3>
+                        <span class="info-row">
+                            <span>🎦</span> Hacktiv Studio
+                        </span>
+                        <span class="info-row">
+                            <span>📍</span> <span id="movieLocation">Pondok Indah Mall</span>
+                        </span>
+                    </div>
+                </div>
+                <p><span id="seatCount">0</span> kursi terpilih</p>
+                <p>Kursi: <span id="seatList">-</span></p>
+                <div class="actions">
+                    <button class="actionbutton" onclick="clearSeats()">Hapus pilihan</button>
+                    <button class="actionbutton next" onclick="submitSeats()">Lanjut</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="seating.js"></script>
+</body>
+
+</html>
